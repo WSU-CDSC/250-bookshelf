@@ -83,7 +83,18 @@
 .bk-libs ul { margin: .35rem 0 0; padding-left: 1.1rem; }
 .bk-libs li { margin: 0; }
 .bk-empty { font-size: 1rem; color: var(--gray); }
-.bk-notes ul { max-width: 80ch; }
+.bk-notes ul { max-width: 80ch; margin-top: 1rem; }
+/* Collapsed "How this was checked": the summary is the heading, with a +/- marker. */
+.bk-details { border-top: 4px solid var(--crimson); background: var(--gray-pale); padding: 0 1.25rem; }
+.bk-details summary { list-style: none; cursor: pointer; display: flex; align-items: center;
+  gap: .75rem; padding: 1rem 0; }
+.bk-details summary::-webkit-details-marker { display: none; }
+.bk-details summary::before { content: "+"; content: "+" / ""; flex: none; width: 1.75rem; height: 1.75rem;
+  display: grid; place-items: center; border: 2px solid var(--gray-dark); border-radius: 50%;
+  font-size: 1.375rem; font-weight: 700; line-height: 1; color: var(--gray-dark); }
+.bk-details[open] summary::before { content: "−"; content: "−" / ""; }
+.bk-details summary h2 { margin: 0; }
+.bk-details[open] { padding-bottom: .75rem; }
 .bk-notes li { margin-bottom: .5rem; }
 
 @media (max-width: 900px) {
