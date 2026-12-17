@@ -12,10 +12,25 @@
   var empty = document.querySelector('.bk-empty');
   var total = rows.length;
   var timer = null;
+  // A cover that fails to load becomes the same gray card as a title with no cover.
+  tbody.addEventListener('error', function (e) {
+    var img = e.target;
+    if (img.tagName !== 'IMG') return;
+    var card = document.createElement('span');
+    card.className = 'bk-cover bk-cover--none';
+    card.setAttribute('aria-hidden', 'true');
+    card.textContent = img.getAttribute('data-year');
+    img.replaceWith(card);
+  }, true);
 
   var params = new URLSearchParams(location.search);
   ['q', 'outcome', 'access', 'sort'].forEach(function (k) {
-    if (params.has(k) && form.elements[k]) form.elements[k].value = params.get(k);
+    var el = form.elements[k];
+    if (!params.has(k) || !el) return;
+    // Ignore a value no option has, so an edited link can't leave a filter blank.
+    if (el.tagName === 'SELECT' && !Array.prototype.some.call(el.options,
+        function (o) { return o.value === params.get(k); })) return;
+    el.value = params.get(k);
   });
 
   function apply(announce) {
