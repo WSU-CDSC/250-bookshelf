@@ -1,20 +1,24 @@
 // Search, filter and sort the pre-rendered bookshelf table. Filters are kept in
 // the address bar (?q=&outcome=&access=&sort=) so a filtered view can be shared.
+// The visible count updates at once; the screen-reader announcement waits until
+// typing pauses, so it isn't read out on every keystroke.
 (function () {
-  var form = document.querySelector('.controls');
-  var tbody = document.querySelector('tbody');
+  var form = document.querySelector('.bk-controls');
+  var tbody = document.querySelector('.bk-titles tbody');
   if (!form || !tbody) return;
   var rows = Array.prototype.slice.call(tbody.rows);
-  var shown = document.getElementById('shown');
-  var empty = document.querySelector('.empty');
+  var shown = document.getElementById('bk-shown');
+  var status = document.getElementById('bk-status');
+  var empty = document.querySelector('.bk-empty');
   var total = rows.length;
+  var timer = null;
 
   var params = new URLSearchParams(location.search);
   ['q', 'outcome', 'access', 'sort'].forEach(function (k) {
     if (params.has(k) && form.elements[k]) form.elements[k].value = params.get(k);
   });
 
-  function apply() {
+  function apply(announce) {
     var q = form.elements.q.value.trim().toLowerCase();
     var outcome = form.elements.outcome.value;
     var access = form.elements.access.value;
@@ -27,14 +31,17 @@
       tr.hidden = !ok;
       if (ok) n++;
     });
-    var sorted = rows.slice().sort(function (a, b) {
+    rows.slice().sort(function (a, b) {
       return sort === 'asc' ? a.dataset.year - b.dataset.year : b.dataset.year - a.dataset.year;
-    });
-    sorted.forEach(function (tr) { tbody.appendChild(tr); });
-    if (shown) {
-      shown.firstChild.nodeValue = (n === total ? 'Showing all ' + total : 'Showing ' + n + ' of ' + total) + ' titles · ';
-    }
+    }).forEach(function (tr) { tbody.appendChild(tr); });
+
+    var msg = n === total ? 'Showing all ' + total + ' titles' : 'Showing ' + n + ' of ' + total + ' titles';
+    if (shown) shown.textContent = msg;
     if (empty) empty.hidden = n !== 0;
+    if (announce && status) {
+      clearTimeout(timer);
+      timer = setTimeout(function () { status.textContent = msg; }, 600);
+    }
 
     var p = new URLSearchParams();
     if (q) p.set('q', form.elements.q.value.trim());
@@ -45,7 +52,8 @@
     history.replaceState(null, '', qs ? '?' + qs : location.pathname);
   }
 
-  form.addEventListener('input', apply);
-  form.addEventListener('change', apply);
-  apply();
+  form.addEventListener('input', function () { apply(true); });
+  form.addEventListener('change', function () { apply(true); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+  apply(false);
 })();
