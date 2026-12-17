@@ -84,7 +84,7 @@
 .bk-libs li { margin: 0; }
 .bk-empty { font-size: 1rem; color: var(--gray); }
 .bk-notes ul { max-width: 80ch; margin-top: 1rem; }
-/* Collapsed "How this was checked": the summary is the heading, with a +/- marker. */
+/* Collapsed "How this was built": the summary is the heading, with a +/- marker. */
 .bk-details { border-top: 4px solid var(--crimson); background: var(--gray-pale); padding: 0 1.25rem; }
 .bk-details summary { list-style: none; cursor: pointer; display: flex; align-items: center;
   gap: .75rem; padding: 1rem 0; }
