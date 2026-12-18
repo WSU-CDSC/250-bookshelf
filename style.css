@@ -79,6 +79,10 @@
 .bk-links a, .bk-meta a, .bk-notes a { color: var(--crimson); text-decoration: underline; }
 /* WDS colours these crimson on the dark footer (1.6:1); make them readable */
 .wsu-footer-site .wsu-caption a { color: #fff; text-decoration: underline; }
+/* Footer spacing, from libraries.wsu.edu's own overrides of the design system. */
+.wsu-footer-site__offsite-menu { margin-bottom: 9px; }
+.wsu-footer-site .wsu-caption { margin-bottom: 1px; }
+.wsu-social-icons { margin-top: 10px; margin-bottom: -10px; }
 .bk-libs summary { cursor: pointer; color: var(--crimson); text-decoration: underline; }
 .bk-libs ul { margin: .35rem 0 0; padding-left: 1.1rem; }
 .bk-libs li { margin: 0; }
